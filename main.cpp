@@ -3,7 +3,7 @@
  Programmers: Blake Dixon
  Date.......: 2026.11.26
  Section....: 10am
- GitHub Repo:
+ GitHub Repo: https://github.com/DixonBlake2008/MathTutorV6
  Description:
 - Display the program header
 - Tells a few jokes

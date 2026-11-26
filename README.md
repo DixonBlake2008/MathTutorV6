@@ -34,12 +34,8 @@ This is a Silly Simple Math Tutor for young children.
 - Displays summary of user answers at the end of the program
 - Displays stats of questions
 
-
 ## Maintainers
 [@DixonBlake2008](https://github.com/DixonBlake2008) Blake Dixon
-
-[@brycekeller13](https://github.com/brycekeller13) Bryce Keller
-
 
 ## New Concepts Used
 - proper documentation

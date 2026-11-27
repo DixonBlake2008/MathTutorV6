@@ -118,7 +118,7 @@ int GetMinNumber(string userName) {
 
     int minNumber = 0;
 
-    cout << userName << ", what would you like your minimum number to be? ";
+    cout << userName << ", what would you like your minimum number to be (must be above or below zero)? ";
     //Loop until the user enters numeric data
     while (!(cin >> minNumber) or minNumber == 0) {
         cin.clear(); // clear the cin error flag
@@ -143,7 +143,7 @@ char GetMathSymbol(string userName) {
     char mathSymbol = '?';
 
     while (true) {
-        cout << userName << ", what math symbol (*, /, +, -) would you like to use? ";
+        cout << userName << ", what math symbol would you like to use (*, /, +, -)? ";
         cin >> mathSymbol;
         if (mathSymbol == '*' || mathSymbol == '/' || mathSymbol == '+' || mathSymbol == '-') {
             break; // checks for mathSymbol inputs then leaves loop
@@ -167,7 +167,7 @@ int GetMaxNumber(string userName, int minNumber) {
 
     int maxNumber = 0;
 
-    cout << userName << ", what would you like your maximum number to be? ";
+    cout << userName << ", what would you like your maximum number to be (must be higher than minimum number)? ";
     //Loop until the user enters numeric data
     while (!(cin >> maxNumber) or maxNumber <= minNumber) {
         cin.clear(); // clear the cin error flag
@@ -180,6 +180,130 @@ int GetMaxNumber(string userName, int minNumber) {
     return maxNumber;
 
 }
+
+/***************************************************************************
+*generates each random question for custom mode
+*Params: mathSymbol, maxNumber, minNumber
+*Return: mathLevel, leftNum, mathSymbol, rightNum, correctAnswer
+***************************************************************************/
+vector<int> GenerateRandomCustomQuestion(char mathSymbol, int maxNumber, int minNumber) {
+
+    int leftNum = 0;
+    int rightNum = 0;
+
+    int mathLevel = 0; // allows the summary to display custom mode
+
+    int correctAnswer = 0;
+
+    int tempNum = 0; //insures left is larger than right for sub
+
+
+    leftNum = rand() % (maxNumber - minNumber + 1) + minNumber; // Generates random numbers between 1 and 10 for the left number
+    rightNum = rand() % (maxNumber - minNumber + 1) + minNumber; // Generates random numbers between 1 and 10 for the right number
+
+
+    //  Generates correct answers
+    switch (mathSymbol) {
+    case '+': // addition
+        correctAnswer = leftNum + rightNum;
+        break;
+
+    case '-': // subtraction
+        if (leftNum < rightNum){ // avoiding negative numbers
+            tempNum = leftNum;
+            rightNum = leftNum;
+            rightNum = tempNum;
+        }
+        correctAnswer = leftNum - rightNum;
+        break;
+
+    case '*': // multiply
+        correctAnswer = leftNum * rightNum;
+        break;
+
+    case '/': //division
+        leftNum *= rightNum; // avoids fractions
+        correctAnswer = leftNum / rightNum;
+        break;
+
+    default: // for errors, should not happen
+        cout << "Invalid Question Type: " << mathSymbol << endl;
+        cout << "Program ended with an Error -1." << endl;
+        cout << "Please report this to Blake!" << endl;
+
+        exit(-1);
+    } // end of switch
+
+    //return a vector with the current question's data
+    return {mathLevel, leftNum, mathSymbol, rightNum, correctAnswer};
+
+} //end of GenerateRandomCustomQuestion;
+
+/***************************************************************************
+*Keep looping until the user enters a numeric value
+*Params: n/a
+*Return: the user's input
+***************************************************************************/
+int GetNumericValue() {
+
+    int userAnswer = 0;
+
+    //Loop until the user enters numeric data
+    while (!(cin >> userAnswer)) {
+        cin.clear(); // clear the cin error flag
+        // need to include the limits library to use numeric_limits
+        cin.ignore (numeric_limits<streamsize>::max(),'\n'); // ignore the max input, up to '\n'
+        cout << "\tInvalid input!" << endl;
+        cout << "\tPlease enter a number: ";
+    } //end of get userAnswer while loop
+
+    return userAnswer;
+
+}// end of GetNumericValue
+
+/***************************************************************************
+*give the user 3 attempts to answer the custom question correctly
+*Params: userName to address the user, and current question data as a vector
+*Return: true if they answered correctly otherwise false
+***************************************************************************/
+bool GiveThreeCustomAttempts(string userName, vector<int> &currentQuestion) {
+
+    int userAnswer = 0;
+    bool isCorrect = false;
+
+    //pull the question's data out of the vector
+    int leftNum = currentQuestion.at(1);
+    char mathSymbol = char(currentQuestion.at(2));
+    int rightNum = currentQuestion.at(3);
+    int correctAnswer = currentQuestion.at(4);
+
+    // start of for loop to output questions based on MAX_ATTEMPTS
+    for (int i = 1; i <= MAX_ATTEMPTS; i++) { // sets 3 attempts for the questions
+        // Puts the numbers together to make a question and tells the user what level they are on
+        cout << "[Custom Mode] " << userName << ", what does " << leftNum << " " << mathSymbol << " " << rightNum << " = ";
+
+        userAnswer = GetNumericValue();
+
+        if (userAnswer == correctAnswer) { // tells user if they were correct and adds to the total correct value
+            cout << correctAnswer << " was correct, great job!" << endl;
+            currentQuestion.push_back(i);
+            break;
+        } // End of if
+        else { // tells users that they are incorrect
+            if (i == MAX_ATTEMPTS) { // adds to the incorrect counter
+                cout << "That is incorrect, the correct answer was " << correctAnswer << endl;
+                currentQuestion.push_back(0);
+                continue;
+            }
+            else { // tells the user to try again
+                cout << "That is incorrect, you have " << (MAX_ATTEMPTS - i) << " attempts left!" << endl;
+            }
+        } // End of else
+    } // End of for loop
+
+        return isCorrect;
+
+} // end of GiveThreeCustomAttempts
 
 /***************************************************************************
 *generates each random question
@@ -249,28 +373,6 @@ vector<int> GenerateRandomQuestion(int mathLevel) {
 } //end of GenerateRandomQuestion;
 
 /***************************************************************************
-*Keep looping until the user enters a numeric value
-*Params: n/a
-*Return: the user's input
-***************************************************************************/
-int GetNumericValue() {
-
-    int userAnswer = 0;
-
-    //Loop until the user enters numeric data
-    while (!(cin >> userAnswer)) {
-        cin.clear(); // clear the cin error flag
-        // need to include the limits library to use numeric_limits
-        cin.ignore (numeric_limits<streamsize>::max(),'\n'); // ignore the max input, up to '\n'
-        cout << "\tInvalid input!" << endl;
-        cout << "\tPlease enter a number: ";
-    } //end of get userAnswer while loop
-
-    return userAnswer;
-
-}// end of GetNumericValue
-
-/***************************************************************************
 *give the user 3 attempts to answer the question correctly
 *Params: userName to address the user, and current question data as a vector
 *Return: true if they answered correctly otherwise false
@@ -312,6 +414,7 @@ bool GiveThreeAttempts(string userName, vector<int> &currentQuestion) {
     } // End of for loop
 
         return isCorrect;
+
 } // end of GiveThreeAttempts
 
 /***************************************************************************
@@ -378,9 +481,15 @@ void DisplaySummaryReport(const vector<vector<int>> &allQuestions) {
         correctAnswer = allQuestions.at(i).at(4);
         numAttempts = allQuestions.at(i).at(5);
 
-        cout << " " << setw(2) << right << mathLevel << "     ";
-        cout << setw(3) << right << leftNum << " " << mathSym << " " << setw(3) << left << rightNum;
-        cout << "   =" << setw(5) << right << correctAnswer;
+        //displays number of attempts used or if they ran out
+        if (mathLevel != 0) {
+            cout << " " << setw(2) << right << mathLevel << "   ";
+        }
+        else {
+            cout << "Custom";
+        }//end of if else
+        cout << setw(5) << right << leftNum << " " << mathSym << " " << setw(3);
+        cout << left << rightNum << "   =" << setw(5) << right << correctAnswer;
 
         //displays number of attempts used or if they ran out
         if (numAttempts != 0) {

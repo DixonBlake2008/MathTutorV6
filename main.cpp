@@ -24,6 +24,7 @@
 #include <ctime> //allows to use time() function for rand
 #include <cstdlib> //allows to use rand and srand
 #include <string> // for the get line
+#include <vector>
 #include <windows.h> // for math symbols
 
 #include "math_tutor.h"//header file with all of the math tutor prototypes
@@ -52,54 +53,69 @@ int main() { // Initiate variables for user name and answer
     DisplayProgramIntro();
     userName = GetUserName();
 
+    while (true) {
     customMode = AskToPlayCustomMode(userName);
-    if (customMode == "y"|| customMode == "yes") {
-        minNumber = GetMinNumber(userName);
-        mathSymbol = GetMathSymbol(userName);
-        maxNumber = GetMaxNumber(userName, minNumber);
-    } else {}
+        if (customMode == "y"|| customMode == "yes") {
+            minNumber = GetMinNumber(userName);
+            mathSymbol = GetMathSymbol(userName);
+            maxNumber = GetMaxNumber(userName, minNumber);
+            break;
+        }
+        else{
+            break;
+        }
+    }
 
     do { //while (userInput == "yes" || userInput == "y");
 
-        vector<int> currentQuestion = GenerateRandomQuestion(mathLevel);
+        if (customMode == "y"|| customMode == "yes") {
+            vector<int> currentQuestion = GenerateRandomCustomQuestion(mathSymbol, maxNumber, minNumber);
 
-        bool isCorrect = GiveThreeAttempts(userName, currentQuestion);
+            bool isCorrect = GiveThreeCustomAttempts(userName, currentQuestion);
 
-        if (isCorrect) {
-            totalCorrect++;
-        } else {
-            totalIncorrect++;
+            allQuestions.push_back(currentQuestion);//adding row of values to main report vector
         }
+        else {
+            vector<int> currentQuestion = GenerateRandomQuestion(mathLevel);
 
-        allQuestions.push_back(currentQuestion);//adding row of values to main report vector
 
-        if (totalCorrect == 3) { // Adds 10 to current range of numbers and levels up the user.
+            bool isCorrect = GiveThreeAttempts(userName, currentQuestion);
 
-            mathLevel++;
-            //reset correct and incorrect so logic works all the time
-            totalCorrect = 0;
-            totalIncorrect = 0;
+            if (isCorrect) {
+                totalCorrect++;
+            } else {
+                totalIncorrect++;
+            }
 
-            cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+" << endl;
-            cout << "\tCongrats you leveled up to level " << mathLevel << "!" << endl;
-            cout << "\tYour number range has increased to 1 - " << mathLevel << "0"<< endl;
-            cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+" << endl;
+            allQuestions.push_back(currentQuestion);//adding row of values to main report vector
 
-        } // End of if
-        else if (totalIncorrect == 3 && mathLevel > 1) {  // Subtracts 10 from the users current range and levels down the user.
+            if (totalCorrect == 3) { // Adds 10 to current range of numbers and levels up the user.
 
-            mathLevel--;
-            //reset correct and incorrect so logic works all the time
-            totalCorrect = 0;
-            totalIncorrect = 0;
+                mathLevel++;
+                //reset correct and incorrect so logic works all the time
+                totalCorrect = 0;
+                totalIncorrect = 0;
 
-            cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+" << endl;
-            cout << "\tBummer you leveled down to " << mathLevel  << endl;
-            cout << "\tYour number range has increased to 1 - " << mathLevel << "0"<< endl;
-            cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+" << endl;
+                cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+" << endl;
+                cout << "\tCongrats you leveled up to level " << mathLevel << "!" << endl;
+                cout << "\tYour number range has increased to 1 - " << mathLevel << "0"<< endl;
+                cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+" << endl;
 
-        } // End of else if
+            } // End of if
+            else if (totalIncorrect == 3 && mathLevel > 1) {  // Subtracts 10 from the users current range and levels down the user.
 
+                mathLevel--;
+                //reset correct and incorrect so logic works all the time
+                totalCorrect = 0;
+                totalIncorrect = 0;
+
+                cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+" << endl;
+                cout << "\tBummer you leveled down to " << mathLevel  << endl;
+                cout << "\tYour number range has increased to 1 - " << mathLevel << "0"<< endl;
+                cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+" << endl;
+
+            } // End of else if
+        }
             getline(cin, userInput); // clearing the newline from the input buffer
 
             userInput = AskToPlayAgain(userName);

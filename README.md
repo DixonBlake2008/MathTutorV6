@@ -14,6 +14,7 @@
     - [DisplaySummaryReport](#displaysummaryreport)
 - [Console Output Examples](#console-output-examples)
     - [Starting Title and Greeting](#starting-title-and-greeting)
+    - [Ask to Play Custom Mode](#ask-to-play-custom-mode)
     - [Leveling Up](#leveling-up)
     - [Leveling Down](#leveling-down)
     - [Invalid Numeric Input](#invalid-numeric-input)
@@ -76,6 +77,9 @@ This is a Silly Simple Math Tutor for young children.
 ## Console Output Examples
 ### Starting Title and Greeting
 ![Screenshot of intro](assets/StartingTitleAndGreeting.png)
+
+### Ask to Play Custom Mode
+![Screenshot of ask to play custom mode](assets/askToPlayCustomMode.png)
 
 ### Leveling Up
 ![Screenshot of leveling up](assets/LevelingUp.png)

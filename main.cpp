@@ -53,17 +53,11 @@ int main() { // Initiate variables for user name and answer
     DisplayProgramIntro();
     userName = GetUserName();
 
-    while (true) {
     customMode = AskToPlayCustomMode(userName);
-        if (customMode == "y"|| customMode == "yes") {
-            minNumber = GetMinNumber(userName);
-            mathSymbol = GetMathSymbol(userName);
-            maxNumber = GetMaxNumber(userName, minNumber);
-            break;
-        }
-        else{
-            break;
-        }
+    if (customMode == "y"|| customMode == "yes") {
+        minNumber = GetMinNumber(userName);
+        mathSymbol = GetMathSymbol(userName);
+        maxNumber = GetMaxNumber(userName, minNumber);
     }
 
     do { //while (userInput == "yes" || userInput == "y");
@@ -77,7 +71,6 @@ int main() { // Initiate variables for user name and answer
         }
         else {
             vector<int> currentQuestion = GenerateRandomQuestion(mathLevel);
-
 
             bool isCorrect = GiveThreeAttempts(userName, currentQuestion);
 
@@ -96,10 +89,10 @@ int main() { // Initiate variables for user name and answer
                 totalCorrect = 0;
                 totalIncorrect = 0;
 
-                cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+" << endl;
+                cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
                 cout << "\tCongrats you leveled up to level " << mathLevel << "!" << endl;
                 cout << "\tYour number range has increased to 1 - " << mathLevel << "0"<< endl;
-                cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+" << endl;
+                cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
 
             } // End of if
             else if (totalIncorrect == 3 && mathLevel > 1) {  // Subtracts 10 from the users current range and levels down the user.
@@ -109,10 +102,10 @@ int main() { // Initiate variables for user name and answer
                 totalCorrect = 0;
                 totalIncorrect = 0;
 
-                cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+" << endl;
+                cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
                 cout << "\tBummer you leveled down to " << mathLevel  << endl;
                 cout << "\tYour number range has increased to 1 - " << mathLevel << "0"<< endl;
-                cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+" << endl;
+                cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
 
             } // End of else if
         }

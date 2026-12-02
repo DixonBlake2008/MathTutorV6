@@ -104,6 +104,9 @@ string AskToPlayCustomMode(string userName) {
         }
     } // End of while loop
 
+    cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+    cout << endl;
+
     return customMode;
 
 }
@@ -127,6 +130,9 @@ int GetMinNumber(string userName) {
         cout << "\tInvalid input!" << endl;
         cout << "\tPlease enter a number: ";
     } //end of get minNumber while loop
+
+    cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+    cout << endl;
 
     return minNumber;
 
@@ -153,6 +159,9 @@ char GetMathSymbol(string userName) {
         }
     } // End of while loop
 
+    cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+    cout << endl;
+
     return mathSymbol;
 
 }
@@ -167,15 +176,18 @@ int GetMaxNumber(string userName, int minNumber) {
 
     int maxNumber = 0;
 
-    cout << userName << ", what would you like your maximum number to be (must be higher than minimum number)? ";
+    cout << userName << ", what would you like your maximum number to be (must be higher than minimum number and not 0)? ";
     //Loop until the user enters numeric data
-    while (!(cin >> maxNumber) or maxNumber <= minNumber) {
+    while (!(cin >> maxNumber) or maxNumber <= minNumber or maxNumber == 0) {
         cin.clear(); // clear the cin error flag
         // need to include the limits library to use numeric_limits
         cin.ignore (numeric_limits<streamsize>::max(),'\n'); // ignore the max input, up to '\n'
         cout << "\tInvalid input!" << endl;
         cout << "\tPlease enter a number: ";
     } //end of get maxNumber while loop
+
+    cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+    cout << endl;
 
     return maxNumber;
 
@@ -199,8 +211,13 @@ vector<int> GenerateRandomCustomQuestion(char mathSymbol, int maxNumber, int min
 
 
     leftNum = rand() % (maxNumber - minNumber + 1) + minNumber; // Generates random numbers between 1 and 10 for the left number
+    if (leftNum == 0) { // prevents the number from being 0
+        leftNum++;
+    }
     rightNum = rand() % (maxNumber - minNumber + 1) + minNumber; // Generates random numbers between 1 and 10 for the right number
-
+    if (rightNum == 0) { // prevents the number from being 0
+        rightNum++;
+    }
 
     //  Generates correct answers
     switch (mathSymbol) {
@@ -328,7 +345,7 @@ vector<int> GenerateRandomQuestion(int mathLevel) {
     leftNum = rand() % currentRange + 1; // Generates random numbers between 1 and 10 for the left number
     rightNum = rand() % currentRange + 1; // Generates random numbers between 1 and 10 for the right number
 
-    mathType = static_cast<MathType>(rand() % 4); // Generate a random number between 1 and 4 for the switch
+    mathType = static_cast<MathType>(rand() % 4 + 1); // Generate a random number between 1 and 4 for the switch
 
     // mathType = 5; // only for testing default block
     //  Converts mathType numbers into symbols
@@ -399,7 +416,7 @@ bool GiveThreeAttempts(string userName, vector<int> &currentQuestion) {
         if (userAnswer == correctAnswer) { // tells user if they were correct and adds to the total correct value
             cout << correctAnswer << " was correct, great job!" << endl;
             currentQuestion.push_back(i);
-            break;
+            return true;
         } // End of if
         else { // tells users that they are incorrect
             if (i == MAX_ATTEMPTS) { // adds to the incorrect counter
@@ -489,7 +506,7 @@ void DisplaySummaryReport(const vector<vector<int>> &allQuestions) {
             cout << "Custom";
         }//end of if else
         cout << setw(5) << right << leftNum << " " << mathSym << " " << setw(3);
-        cout << left << rightNum << "   =" << setw(5) << right << correctAnswer;
+        cout << right << rightNum << "   =" << setw(5) << right << correctAnswer;
 
         //displays number of attempts used or if they ran out
         if (numAttempts != 0) {

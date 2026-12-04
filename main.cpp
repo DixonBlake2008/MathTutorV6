@@ -36,6 +36,7 @@ int main() { // Initiate variables for user name and answer
     string userName = "unknown"; // the user's name
     string customMode = "unknown"; // for asking if the user wants to use their own #s
     string userInput; // user input variable for yes or no question
+    string question; // allows the program to set a question based on when the YesNoQuestion function is used
 
     char mathSymbol = '?';
 
@@ -53,7 +54,8 @@ int main() { // Initiate variables for user name and answer
     DisplayProgramIntro();
     userName = GetUserName();
 
-    customMode = AskToPlayCustomMode(userName);
+    question = userName + ", would you like to play custom mode?";
+    customMode = YesNoQuestion(question);
     if (customMode == "y"|| customMode == "yes") {
         minNumber = GetMinNumber(userName);
         mathSymbol = GetMathSymbol(userName);
@@ -90,8 +92,10 @@ int main() { // Initiate variables for user name and answer
                 totalIncorrect = 0;
 
                 cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+                cout << endl;
                 cout << "\tCongrats you leveled up to level " << mathLevel << "!" << endl;
                 cout << "\tYour number range has increased to 1 - " << mathLevel << "0"<< endl;
+                cout << endl;
                 cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
 
             } // End of if
@@ -103,15 +107,18 @@ int main() { // Initiate variables for user name and answer
                 totalIncorrect = 0;
 
                 cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+                cout << endl;
                 cout << "\tBummer you leveled down to " << mathLevel  << endl;
                 cout << "\tYour number range has increased to 1 - " << mathLevel << "0"<< endl;
+                cout << endl;
                 cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
 
             } // End of else if
         }
-            getline(cin, userInput); // clearing the newline from the input buffer
+        getline(cin, userInput); // clearing the newline from the input buffer
 
-            userInput = AskToPlayAgain(userName);
+        question = userName + ", do you want to continue? (Yes or No): ";
+        userInput = YesNoQuestion(question);
 
     } while (userInput == "yes" || userInput == "y"); // End of do while loop
 
@@ -119,8 +126,6 @@ int main() { // Initiate variables for user name and answer
 
     // End of program
     cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
-    cout << "This is the end of the current program" << endl;
-    cout << "Math Tutor version 5 will release soon!" << endl;
     cout << "End of Program" << endl;
     cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
     return 0;

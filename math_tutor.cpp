@@ -80,38 +80,6 @@ string GetUserName() {
 }// End of GetUserName
 
 /***************************************************************************
- *Asks the user if they want to play custom mode
- *Params: userName
- *Return: customMode answer
-**************************************************************************/
-string AskToPlayCustomMode(string userName) {
-
-    string customMode = "unknown"; // for asking if the user wants to use their own #s
-
-    while (true){
-        cout << userName << ", would you like to play with custom mode? "; // asks the user if they want to play with their own parameters
-        getline(cin, customMode); // Grab's user input
-
-        for (int i = 0; i < customMode.size(); i++){
-            customMode.at(i) = tolower(customMode.at(i)); // makes characters in input lowercase
-        }
-        if (customMode == "y" || customMode == "yes" || customMode == "n" || customMode == "no"){
-            break; // checks for yes or no inputs then leaves loop
-        }
-        else { // for invalid input
-            cout << "Please enter a valid input!" << endl;
-            cout << endl;
-        }
-    } // End of while loop
-
-    cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
-    cout << endl;
-
-    return customMode;
-
-}
-
-/***************************************************************************
  *Asks the user what they want their min number to be if they are playing
  custom mode
  *Params: userName
@@ -439,12 +407,12 @@ bool GiveThreeAttempts(string userName, vector<int> &currentQuestion) {
 *Params: userName
 *Return: The user's input
 ***************************************************************************/
-string AskToPlayAgain(string userName) {
+string YesNoQuestion(string question) {
 
     string userInput = "?";
 
     while (true){
-        cout << "Do you want to continue? (Yes or No): "; // asks the user if they want another question
+        cout << question; // asks the user a question depending on when the function is used
         getline(cin, userInput); // Grab's user input
 
         for (int i = 0; i < userInput.size(); i++){

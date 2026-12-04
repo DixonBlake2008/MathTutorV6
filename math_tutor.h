@@ -17,7 +17,6 @@ using namespace std;
 
 void DisplayProgramIntro();
 string GetUserName();
-string AskToPlayCustomMode(string userName);
 int GetMinNumber(string userName);
 char GetMathSymbol(string userName);
 int GetMaxNumber(string userName, int minNumber);
@@ -26,7 +25,7 @@ int GetNumericValue();
 bool GiveThreeCustomAttempts(string userName, vector<int> &currentQuestion);
 vector<int> GenerateRandomQuestion(int mathLevel);
 bool GiveThreeAttempts (string userName, vector<int> &currentQuestion);
-string AskToPlayAgain(string userName);
+string YesNoQuestion(string question);
 void DisplaySummaryReport(const vector<vector<int>> &currentQuestion);
 
 #endif //MATHTUTORV6_MATH_TUTOR_H

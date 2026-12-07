@@ -17,15 +17,18 @@ using namespace std;
 
 void DisplayProgramIntro();
 string GetUserName();
+string YesNoQuestion(string question);
 int GetMinNumber(string userName);
 char GetMathSymbol(string userName);
 int GetMaxNumber(string userName, int minNumber);
 vector<int> GenerateRandomCustomQuestion(char mathSymbol, int maxNumber, int minNumber);
 int GetNumericValue();
 bool GiveThreeCustomAttempts(string userName, vector<int> &currentQuestion);
+vector<int> AskToPlayCustom (string userName);
+vector<int> LoadPreviousSave(string userName, vector<vector<int>> &allQuestions,   int totalCorrectness, int totalIncorrectness);
 vector<int> GenerateRandomQuestion(int mathLevel);
 bool GiveThreeAttempts (string userName, vector<int> &currentQuestion);
-string YesNoQuestion(string question);
-void DisplaySummaryReport(const vector<vector<int>> &currentQuestion);
+void DisplaySummaryReport(const vector<vector<int>> &allQuestion);
+void SaveCurrentGame(string userName, const vector<vector<int>>& allQuestions, int minNumber, int maxNumber, string customMode,  int totalCorrectness, int totalIncorrectness);
 
 #endif //MATHTUTORV6_MATH_TUTOR_H

@@ -47,6 +47,8 @@ int main() { // Initiate variables for user name and answer
     int mathLevel = 1; // what level the Math Tutor is at
     int minNumber = 0;
     int maxNumber = 0;
+    int totalCorrectness = 0;
+    int totalIncorrectness = 0;
 
     srand(time(NULL));  // allows the program to generate random numbers
     SetConsoleOutputCP(CP_UTF8);  // allows the program to show math characters in quotes
@@ -54,75 +56,111 @@ int main() { // Initiate variables for user name and answer
     DisplayProgramIntro();
     userName = GetUserName();
 
-    question = userName + ", would you like to play custom mode?";
-    customMode = YesNoQuestion(question);
-    if (customMode == "y"|| customMode == "yes") {
-        minNumber = GetMinNumber(userName);
-        mathSymbol = GetMathSymbol(userName);
-        maxNumber = GetMaxNumber(userName, minNumber);
+    try {
+        vector<int> loadGame = LoadPreviousSave(userName, allQuestions, totalCorrectness, totalIncorrectness);
+        mathLevel = loadGame.at(0);
+        totalCorrect = loadGame.at(4);
+        totalIncorrect = loadGame.at(5);
+        if (mathLevel == 0) {
+            minNumber = loadGame.at(1);
+            mathSymbol = static_cast<char>(loadGame.at(2));
+            maxNumber = loadGame.at(3);
+        }
+    } catch (runtime_error &e) {
+        cout << endl;
+        cout << e.what() << endl;
+        cout << endl;
     }
 
     do { //while (userInput == "yes" || userInput == "y");
 
-        if (customMode == "y"|| customMode == "yes") {
-            vector<int> currentQuestion = GenerateRandomCustomQuestion(mathSymbol, maxNumber, minNumber);
+        vector<int> currentQuestion;
+
+        if (mathLevel == 0) {
+            try {
+                currentQuestion = GenerateRandomCustomQuestion(mathSymbol, maxNumber, minNumber);
+            } catch (runtime_error &excpt) {
+                cout << endl;
+                cout << excpt.what() << endl;
+                return -1;
+            }
 
             bool isCorrect = GiveThreeCustomAttempts(userName, currentQuestion);
 
             allQuestions.push_back(currentQuestion);//adding row of values to main report vector
         }
         else {
-            vector<int> currentQuestion = GenerateRandomQuestion(mathLevel);
+            try {
+                currentQuestion = GenerateRandomQuestion(mathLevel);
+            } catch (runtime_error &excpt) {
+                cout << endl;
+                cout << excpt.what() << endl;
+                return -1;
+            }
 
             bool isCorrect = GiveThreeAttempts(userName, currentQuestion);
 
             if (isCorrect) {
                 totalCorrect++;
+                totalCorrectness = totalCorrect;
             } else {
                 totalIncorrect++;
+                totalIncorrectness = totalIncorrect;
             }
 
             allQuestions.push_back(currentQuestion);//adding row of values to main report vector
 
-            if (totalCorrect == 3) { // Adds 10 to current range of numbers and levels up the user.
+            if (totalCorrect >= 3) { // Adds 10 to current range of numbers and levels up the user.
 
                 mathLevel++;
                 //reset correct and incorrect so logic works all the time
                 totalCorrect = 0;
                 totalIncorrect = 0;
 
+                cout << endl;
                 cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
                 cout << endl;
                 cout << "\tCongrats you leveled up to level " << mathLevel << "!" << endl;
                 cout << "\tYour number range has increased to 1 - " << mathLevel << "0"<< endl;
                 cout << endl;
                 cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+                cout << endl;
 
             } // End of if
-            else if (totalIncorrect == 3 && mathLevel > 1) {  // Subtracts 10 from the users current range and levels down the user.
+            else if (totalIncorrect <= 3 && mathLevel > 1) {  // Subtracts 10 from the users current range and levels down the user.
 
                 mathLevel--;
                 //reset correct and incorrect so logic works all the time
                 totalCorrect = 0;
                 totalIncorrect = 0;
 
+                cout << endl;
                 cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
                 cout << endl;
                 cout << "\tBummer you leveled down to " << mathLevel  << endl;
                 cout << "\tYour number range has increased to 1 - " << mathLevel << "0"<< endl;
                 cout << endl;
                 cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+                cout << endl;
 
             } // End of else if
         }
         getline(cin, userInput); // clearing the newline from the input buffer
 
-        question = userName + ", do you want to continue? (Yes or No): ";
+        question = userName + ", do you want to continue?";
         userInput = YesNoQuestion(question);
 
     } while (userInput == "yes" || userInput == "y"); // End of do while loop
 
     DisplaySummaryReport(allQuestions);
+
+    try {
+        SaveCurrentGame(userName, allQuestions, minNumber, maxNumber, customMode, totalCorrectness, totalIncorrectness);
+    } catch (runtime_error &e) {
+        cout << endl;
+        cout << e.what() << endl;
+        cout << endl;
+    }
 
     // End of program
     cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;

@@ -1,7 +1,7 @@
  /***************************************************************************************************************
 *Program......: MathTutorV6
 *Programmers..: Blake Dixon
-*Date.........: 2026.11.26
+*Date.........: 2026.12.7
 *Section......: 10:00 AM
 *GitHub Repo..: https://github.com/DixonBlake2008/MathTutorV6
 *Description..: Header file with all of the function prototypes
@@ -18,14 +18,11 @@ using namespace std;
 void DisplayProgramIntro();
 string GetUserName();
 string YesNoQuestion(string question);
-int GetMinNumber(string userName);
-char GetMathSymbol(string userName);
-int GetMaxNumber(string userName, int minNumber);
-vector<int> GenerateRandomCustomQuestion(char mathSymbol, int maxNumber, int minNumber);
-int GetNumericValue();
-bool GiveThreeCustomAttempts(string userName, vector<int> &currentQuestion);
 vector<int> AskToPlayCustom (string userName);
 vector<int> LoadPreviousSave(string userName, vector<vector<int>> &allQuestions,   int totalCorrectness, int totalIncorrectness);
+vector<int> GenerateRandomCustomQuestion(char mathSymbol, int maxNumber, int minNumber);
+int GetNumericValue();
+void GiveThreeCustomAttempts(string userName, vector<int> &currentQuestion);
 vector<int> GenerateRandomQuestion(int mathLevel);
 bool GiveThreeAttempts (string userName, vector<int> &currentQuestion);
 void DisplaySummaryReport(const vector<vector<int>> &allQuestion);

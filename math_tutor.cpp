@@ -1,7 +1,7 @@
 /***************************************************************************************************************
 *Program......: MathTutorV6
 *Programmers..: Blake Dixon
-*Date.........: 2026.11.26
+*Date.........: 2026.12.7
 *Section......: 10:00 AM
 *GitHub Repo..: https://github.com/DixonBlake2008/MathTutorV6
 *Description..: All of the math tutor functions
@@ -110,89 +110,188 @@ string YesNoQuestion(string question) {
 }// End of YesNoQuestion
 
 /***************************************************************************
- *Asks the user what they want their min number to be if they are playing
- custom mode
+ *Runs all through the custom mode questions
  *Params: userName
- *Return: minNumber
+ *Return: mathLevel, minNumber, mathSymbol, maxNumber, totalCorrect,
+ totalIncorrect
 **************************************************************************/
-int GetMinNumber(string userName) {
+vector<int> AskToPlayCustom (string userName) {
+
+    string customMode = "unknown";
+    string question = "unknowkn";
 
     int minNumber = 0;
-
-    cout << userName << ", what would you like your minimum number to be? (must be above or below zero): ";
-    //Loop until the user enters numeric data
-    while (!(cin >> minNumber) or minNumber == 0) {
-        cin.clear(); // clear the cin error flag
-        // need to include the limits library to use numeric_limits
-        cin.ignore (numeric_limits<streamsize>::max(),'\n'); // ignore the max input, up to '\n'
-        cout << "\tInvalid input!" << endl;
-        cout << "\tPlease enter a number: ";
-    } //end of get minNumber while loop
-
-    cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
-    cout << endl;
-
-    return minNumber;
-
-}
-
-/***************************************************************************
- *Asks the user what they want their math symbol to be if they are playing
- custom mode
- *Params: userName
- *Return: mathSymbol
-**************************************************************************/
-char GetMathSymbol(string userName) {
-
-    char mathSymbol = '?';
-
-    while (true) {
-        cout << userName << ", what math symbol would you like to use? (*, /, +, -): ";
-        cin >> mathSymbol;
-        if (mathSymbol == '*' || mathSymbol == '/' || mathSymbol == '+' || mathSymbol == '-') {
-            break; // checks for mathSymbol inputs then leaves loop
-        } else { // for invalid input
-            cout << "Please enter a valid input!" << endl;
-            cout << endl;
-        }
-    } // End of while loop
-
-    cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
-    cout << endl;
-
-    return mathSymbol;
-
-}
-
-/***************************************************************************
- *Asks the user what they want their max number to be if they are playing
- custom mode
- *Params: userName
- *Return: maxNumber
-**************************************************************************/
-int GetMaxNumber(string userName, int minNumber) {
-
     int maxNumber = 0;
+    char mathSymbol = '?';
+    int mathLevel = 1;
+    int totalCorrect = 0;
+    int totalIncorrect = 0;
 
-    cout << userName << ", what would you like your maximum number to be? (must be higher than minimum number and not 0): ";
-    //Loop until the user enters numeric data
-    while (!(cin >> maxNumber) or maxNumber <= minNumber or maxNumber == 0) {
-        cin.clear(); // clear the cin error flag
-        // need to include the limits library to use numeric_limits
-        cin.ignore (numeric_limits<streamsize>::max(),'\n'); // ignore the max input, up to '\n'
-        cout << "\tInvalid input!" << endl;
-        cout << "\tPlease enter a number: ";
-    } //end of get maxNumber while loop
+    question = userName + ", would you like to play custom mode?";
+    customMode = YesNoQuestion(question);
 
-    cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
-    cout << endl;
+    if (customMode == "y"|| customMode == "yes") {
 
-    return maxNumber;
+        mathLevel = 0;
 
-}
+        cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+        cout << endl;
+        cout << userName << ", what would you like your minimum number to be? (must be above or below zero): ";
+        //Loop until the user enters numeric data
+        while (!(cin >> minNumber) or minNumber == 0) {
+            cin.clear(); // clear the cin error flag
+            // need to include the limits library to use numeric_limits
+            cin.ignore (numeric_limits<streamsize>::max(),'\n'); // ignore the max input, up to '\n'
+            cout << "\tInvalid input!" << endl;
+            cout << "\tPlease enter a number: ";
+        } //end of get minNumber while loop
+
+        cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+        cout << endl;
+
+        while (true) {
+            cout << userName << ", what math symbol would you like to use? (*, /, +, -): ";
+            cin >> mathSymbol;
+            if (mathSymbol == '*' || mathSymbol == '/' || mathSymbol == '+' || mathSymbol == '-') {
+                break; // checks for mathSymbol inputs then leaves loop
+            } else { // for invalid input
+                cout << "Please enter a valid input!" << endl;
+                cout << endl;
+            }
+        } // End of while loop
+
+        cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+        cout << endl;
+
+
+        cout << userName << ", what would you like your maximum number to be? (must be higher than minimum number and not 0): ";
+        //Loop until the user enters numeric data
+        while (!(cin >> maxNumber) or maxNumber <= minNumber or maxNumber == 0) {
+            cin.clear(); // clear the cin error flag
+            // need to include the limits library to use numeric_limits
+            cin.ignore (numeric_limits<streamsize>::max(),'\n'); // ignore the max input, up to '\n'
+            cout << "\tInvalid input!" << endl;
+            cout << "\tPlease enter a number: ";
+        } //end of get maxNumber while loop
+
+        cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+        cout << endl;
+
+    } // end of if (customMode == "y"|| customMode == "yes")
+
+    return{mathLevel, minNumber, mathSymbol, maxNumber, totalCorrect, totalIncorrect};
+
+} // end of AskToPlayCustom
 
 /***************************************************************************
-*generates each random question for custom mode
+ *Checks if the user has a previous save and asks if they want to load it
+ *Params: userName, allQuestions, totalCorrect, totalIncorrect
+ *Return: mathLevel, minNumber, mathSymbol, maxNumber, totalCorrect,
+ totalIncorrect
+**************************************************************************/
+vector<int> LoadPreviousSave(string userName, vector<vector<int>> &allQuestions, int totalCorrect, int totalIncorrect) {
+
+    ifstream inFS; // Input file stream
+
+    string userInput = "unknown"; // user input variable for yes or no question
+    string question = "unknown"; // allows the program to set a question based on when the YesNoQuestion function is used
+
+    int mathLevel = 0;
+    int leftNum = 0;
+    int mathSymbol = 0;
+    int rightNum = 0;
+    int correctAnswer = 0;
+    int numAttempts = 0;
+    int minNumber = 0;
+    int maxNumber = 0;
+    int questionsLoaded = 0; // for tracking how many questions are loaded
+
+    vector<int> customQuestionRange;
+
+    inFS.open(MATH_TUTOR_DATA);
+
+    if (!inFS.is_open()) {
+
+        cout << endl;
+        cout << "Previous file could not be found!" << endl;
+        cout << "Good Luck, " << userName << "!" << endl;
+        cout << endl;
+        cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+        cout << endl;
+
+        customQuestionRange = AskToPlayCustom (userName);
+
+        return customQuestionRange;
+
+    } // end of if
+
+    cout << "Previous save was found" << endl;
+    cout << endl;
+    question = userName + ", do you want to load your game?";
+    userInput = YesNoQuestion(question);
+    cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+
+    if (userInput == "no" || userInput == "n") {
+
+        cout << endl;
+        cout << "Load was canceled" << endl;
+        cout << endl;
+        cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+        cout << endl;
+
+        customQuestionRange = AskToPlayCustom (userName);
+
+        return customQuestionRange;
+
+    } // end of if
+
+    cout << endl;
+    cout << "Loading game please wait" << endl;
+    cout << endl;
+    cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+
+    while (inFS >> mathLevel >> leftNum >> mathSymbol >> rightNum >> correctAnswer >> numAttempts >> minNumber >> maxNumber >> totalCorrect >> totalIncorrect) {
+        allQuestions.push_back({mathLevel, leftNum, mathSymbol, rightNum, correctAnswer, numAttempts});
+        questionsLoaded++;
+    }  // end of while loop
+
+    if (inFS.eof()) {
+
+        inFS.close(); // making sure the file closes
+        cout << endl;
+
+        if (questionsLoaded == 1) {
+            cout << questionsLoaded << " question was loaded" << endl;
+        } else {
+            cout << questionsLoaded << " questions were loaded" << endl;
+        } // end of if else statement
+
+        cout << endl;
+        cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+        cout << endl;
+
+        // used to put the user back to where they leveled up if they quit the program after leveling up
+        if (totalCorrect == 3) {
+            mathLevel++;
+            totalCorrect = 0;
+        } else if (totalIncorrect == 3) {
+            mathLevel--;
+            totalIncorrect = 0;
+        } // end of if else statement
+
+        return {mathLevel, minNumber, mathSymbol, maxNumber, totalCorrect, totalIncorrect};
+
+    } // end of if (inFS.eof())
+
+    if (inFS.fail()) {
+        inFS.close();
+        throw runtime_error("Something went wrong with reading the " + MATH_TUTOR_DATA + " file.");
+    } // end of if
+
+} // end of LoadPreviousSave
+
+/***************************************************************************
+*Generates each random question for custom mode
 *Params: mathSymbol, maxNumber, minNumber
 *Return: mathLevel, leftNum, mathSymbol, rightNum, correctAnswer
 ***************************************************************************/
@@ -200,19 +299,16 @@ vector<int> GenerateRandomCustomQuestion(char mathSymbol, int maxNumber, int min
 
     int leftNum = 0;
     int rightNum = 0;
-
-    int mathLevel = 0; // allows the summary to display custom mode
-
     int correctAnswer = 0;
+    int tempNum = 0; //insures left is larger than right for subtraction
+    int mathLevel = 0; // allows summary report to display custom mode
 
-    int tempNum = 0; //insures left is larger than right for sub
 
-
-    leftNum = rand() % (maxNumber - minNumber + 1) + minNumber; // Generates random numbers between 1 and 10 for the left number
+    leftNum = rand() % (maxNumber - minNumber + 1) + minNumber; // Generates random numbers in the custom mode number range for the left number
     if (leftNum == 0) { // prevents the number from being 0
         leftNum++;
     }
-    rightNum = rand() % (maxNumber - minNumber + 1) + minNumber; // Generates random numbers between 1 and 10 for the right number
+    rightNum = rand() % (maxNumber - minNumber + 1) + minNumber; // Generates random numbers in the custom mode number range for the right number
     if (rightNum == 0) { // prevents the number from being 0
         rightNum++;
     }
@@ -276,137 +372,14 @@ int GetNumericValue() {
 
 }// end of GetNumericValue
 
-vector<int> AskToPlayCustom (string userName) {
-    string customMode;
-    string question;
-
-    int minNumber = 0;
-    int maxNumber = 0;
-    char mathSymbol = '?';
-    int mathLevel = 1;
-    int totalCorrect = 0;
-    int totalIncorrect = 0;
-
-    question = userName + ", would you like to play custom mode?";
-    customMode = YesNoQuestion(question);
-    if (customMode == "y"|| customMode == "yes") {
-        mathLevel = 0;
-        minNumber = GetMinNumber(userName);
-        mathSymbol = GetMathSymbol(userName);
-        maxNumber = GetMaxNumber(userName, minNumber);
-
-        return {mathLevel, minNumber, mathSymbol, maxNumber, totalCorrect, totalIncorrect};
-    }
-
-    return{mathLevel, minNumber, mathSymbol, maxNumber, totalCorrect, totalIncorrect};
-
-} // end of AskToPlayCustom
-
-/***************************************************************************
- *Checks if the user has a previous save and asks if they want to load it
- *Params: userName, allQuestions
- *Return:
-**************************************************************************/
-vector<int> LoadPreviousSave(string userName, vector<vector<int>> &allQuestions, int totalCorrect, int totalIncorrect) {
-
-    ifstream inFS; // Input file stream
-
-    string userInput; // user input variable for yes or no question
-    string question; // allows the program to set a question based on when the YesNoQuestion function is used
-
-    int mathLevel;
-    int leftNum;
-    int mathSymbol;
-    int rightNum;
-    int correctAnswer;
-    int numAttempts;
-    int minNumber;
-    int maxNumber;
-
-    int questionsLoaded = 0;
-
-    inFS.open(MATH_TUTOR_DATA);
-
-    if (!inFS.is_open()) {
-        cout << endl;
-        cout << "Previous file could not be found!" << endl;
-        cout << "Good Luck, " << userName << "!" << endl;
-        cout << endl;
-        cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
-        cout << endl;
-        vector <int> customQuestionRange = AskToPlayCustom (userName);
-
-        return customQuestionRange;
-    }
-
-    cout << "Previous save was found" << endl;
-    cout << endl;
-    cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
-    cout << endl;
-    question = userName + ", do you want to load your game?";
-    userInput = YesNoQuestion(question);
-    cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
-
-    if (userInput == "no" || userInput == "n") {
-        cout << endl;
-        cout << "Load was canceled" << endl;
-        cout << endl;
-        cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
-        cout << endl;
-        vector <int> customQuestionRange = AskToPlayCustom (userName);
-
-        return customQuestionRange;
-    }
-
-    cout << endl;
-    cout << "Loading game please wait" << endl;
-    cout << endl;
-    cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
-
-    while (inFS >> mathLevel >> leftNum >> mathSymbol >> rightNum >> correctAnswer >> numAttempts >> minNumber >> maxNumber >> totalCorrect >> totalIncorrect) {
-        allQuestions.push_back({mathLevel, leftNum, mathSymbol, rightNum, correctAnswer, numAttempts});
-        questionsLoaded++;
-
-    }
-
-    if (inFS.eof()) {
-        inFS.close();
-        cout << endl;
-        if (questionsLoaded == 1) {
-            cout << questionsLoaded << " question was loaded" << endl;
-        } else {
-            cout << questionsLoaded << " questions were loaded" << endl;
-        } // end of if else statement
-        cout << endl;
-        cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
-        cout << endl;
-
-        if (totalCorrect == 3) {
-            mathLevel++;
-            totalCorrect = 0;
-        } else if (totalIncorrect == 3) {
-            mathLevel--;
-            totalIncorrect = 0;
-        }
-        return {mathLevel, minNumber, mathSymbol, maxNumber, totalCorrect, totalIncorrect};
-    }
-
-    if (inFS.fail()) {
-        inFS.close();
-        throw runtime_error("Something went wrong with reading the " + MATH_TUTOR_DATA + " file.");
-    }
-
-} // end of LoadPreviousSave
-
 /***************************************************************************
 *give the user 3 attempts to answer the custom question correctly
 *Params: userName to address the user, and current question data as a vector
 *Return: true if they answered correctly otherwise false
 ***************************************************************************/
-bool GiveThreeCustomAttempts(string userName, vector<int> &currentQuestion) {
+void GiveThreeCustomAttempts(string userName, vector<int> &currentQuestion) {
 
     int userAnswer = 0;
-    bool isCorrect = false;
 
     //pull the question's data out of the vector
     int leftNum = currentQuestion.at(1);
@@ -423,12 +396,14 @@ bool GiveThreeCustomAttempts(string userName, vector<int> &currentQuestion) {
 
         if (userAnswer == correctAnswer) { // tells user if they were correct and adds to the total correct value
             cout << correctAnswer << " was correct, great job!" << endl;
+            cout << endl;
             currentQuestion.push_back(i);
             break;
         } // End of if
         else { // tells users that they are incorrect
             if (i == MAX_ATTEMPTS) { // adds to the incorrect counter
                 cout << "That is incorrect, the correct answer was " << correctAnswer << endl;
+                cout << endl;
                 currentQuestion.push_back(0);
                 continue;
             }
@@ -438,7 +413,7 @@ bool GiveThreeCustomAttempts(string userName, vector<int> &currentQuestion) {
         } // End of else
     } // End of for loop
 
-        return isCorrect;
+        return;
 
 } // end of GiveThreeCustomAttempts
 
@@ -561,14 +536,14 @@ bool GiveThreeAttempts(string userName, vector<int> &currentQuestion) {
 ***************************************************************************/
 void DisplaySummaryReport(const vector<vector<int>> &allQuestions) {
 
-    int totalIncorrect;
-    int totalCorrect;
-    int mathLevel;
-    int leftNum;
-    char mathSymbol;
-    int rightNum;
-    int correctAnswer;
-    int numAttempts;
+    int totalIncorrect = 0;
+    int totalCorrect = 0;
+    int mathLevel = 0;
+    int leftNum = 0;
+    char mathSymbol = 0;
+    int rightNum = 0;
+    int correctAnswer = 0;
+    int numAttempts = 0;
 
     cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
     cout << "             Summary Report" << endl;
@@ -581,7 +556,7 @@ void DisplaySummaryReport(const vector<vector<int>> &allQuestions) {
     totalCorrect = 0;
 
     //loop through 2d vector to display questions
-    for(int i = 0; i < allQuestions.size(); i++){
+    for (int i = 0; i < allQuestions.size(); i++) {
         //easier access for data in questions vector
         mathLevel = allQuestions.at(i).at(0);
         leftNum = allQuestions.at(i).at(1);
@@ -590,13 +565,13 @@ void DisplaySummaryReport(const vector<vector<int>> &allQuestions) {
         correctAnswer = allQuestions.at(i).at(4);
         numAttempts = allQuestions.at(i).at(5);
 
-        //displays number of attempts used or if they ran out
+        //displays mathLevel or "custom" if they are playing custom mode
         if (mathLevel != 0) {
             cout << " " << setw(2) << right << mathLevel << "   ";
-        }
-        else {
+        } else {
             cout << "Custom";
         }//end of if else
+
         cout << setw(5) << right << leftNum << " " << mathSymbol << " " << setw(3);
         cout << right << rightNum << "   =" << setw(5) << right << correctAnswer;
 
@@ -604,12 +579,13 @@ void DisplaySummaryReport(const vector<vector<int>> &allQuestions) {
         if (numAttempts != 0) {
             cout << setw(9) << right << numAttempts;
             totalCorrect++;
-        }
-        else {
+        } else {
             cout << "     Incorrect";
             totalIncorrect++;
         }//end of if else
+
         cout << endl;
+
     }//end of for loop to access 2d vector
 
     //output question data and average
@@ -646,19 +622,19 @@ void SaveCurrentGame(string userName, const vector<vector<int>>& allQuestions, i
         cout << endl;
         cout << "Save game cancelled" << endl;
         cout << endl;
-        return;
-    }
+        return; // cancels save
+    } // end of if
 
     cout << endl;
     cout << "Saving game, please wait" << endl;
     cout << endl;
     cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
 
-    outFS.open(MATH_TUTOR_DATA);
+    outFS.open(MATH_TUTOR_DATA); // opens mathtutor.txt
 
-    if (!outFS.is_open()) {
+    if (!outFS.is_open()) { // throws an error if the file is unable to be opened
         throw runtime_error("Could not open file " + MATH_TUTOR_DATA + " for writing");
-    }
+    } // end of if
 
     if (customMode == "y" || customMode == "yes") {
         for (int i = 0; i < allQuestions.size(); i++) {
@@ -669,7 +645,7 @@ void SaveCurrentGame(string userName, const vector<vector<int>>& allQuestions, i
                      allQuestions.at(i).at(4) << " " <<
                      allQuestions.at(i).at(5) << " " <<
                      minNumber << " " << maxNumber << " " <<
-                     totalCorrectness << " " << totalIncorrectness << endl;
+                     0 << " " << 0 << endl; // adds additional numbers to replace incorrect and correct
         } // end of for loop
 
 
@@ -682,7 +658,7 @@ void SaveCurrentGame(string userName, const vector<vector<int>>& allQuestions, i
                      allQuestions.at(i).at(3) << " " <<
                      allQuestions.at(i).at(4) << " " <<
                      allQuestions.at(i).at(5) << " " <<
-                     0 << " " << 0 << " " << totalCorrectness <<
+                     0 << " " << 0 << " " << totalCorrectness << // adds additional numbers to replace min and max num
                      " " << totalIncorrectness << endl;
         } // end of for loop
     } // end of else statement

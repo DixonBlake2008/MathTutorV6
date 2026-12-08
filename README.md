@@ -7,25 +7,34 @@
 - [Functions](#functions)
     - [DisplayProgramIntro](#displayprogramintro)
     - [GetUserName](#getusername)
-    - [GenerateRandomQuestion](#generaterandomquestion)
+    - [YesNoQuestion](#yesnoquestion)
+    - [AskToPlayCustom](#ask-to-play-custom-mode)
+    - [LoadPreviousSave](#loadprevioussave)
+    - [GenerateRandomCustomQuestion](#generaterandomcustomquestion)
     - [GetNumericValue](#getnumericvalue)
+    - [GiveThreeCustomAttempts](#givethreecustomattempts)
+    - [GenerateRandomQuestion](#generaterandomquestion)
     - [GiveThreeAttempts](#givethreeattempts)
-    - [AskToPlayAgain](#asktoplayagain)
     - [DisplaySummaryReport](#displaysummaryreport)
+    - [SaveCurrentGame](#savecurrentgame)
 - [Console Output Examples](#console-output-examples)
     - [Starting Title and Greeting](#starting-title-and-greeting)
+    - [Ask to Load Save](#ask-to-load-save)
     - [Ask to Play Custom Mode](#ask-to-play-custom-mode)
     - [Leveling Up](#leveling-up)
     - [Leveling Down](#leveling-down)
     - [Invalid Numeric Input](#invalid-numeric-input)
     - [Invalid Yes or No Input](#invalid-yes-or-no-input)
     - [End Summary](#end-summary)
+    - [Ask to save game](#ask-to-save-game)
 
 ## Summary
-This is a Silly Simple Math Tutor for young children.
+### This is a Silly Simple Math Tutor for young children.
 - Display the program header
 - Tells a few jokes
 - Welcome the user with their name from input
+- Asks the user if they want to load a game
+- Asks the user if they want to play with custom mode
 - Ask a math question with random numbers and random operator
 - User has 3 attempts to correctly answer or the correct answer is given
 - Questions start at level one and user can level up if 3 are correct
@@ -50,36 +59,80 @@ This is a Silly Simple Math Tutor for young children.
 - vectors
 - set width for clean output
 - split the program into main, a header file with the prototypes, and a source file with functions
+- loading and saving a game
+- catching and throwing errors
 
 ## Functions
+
 ### DisplayProgramIntro
-- This void function shows a few jokes and shows the start of the program
-- No parameters
+- Displays the program title, ASCII art, and jokes
+- No parameters 
+- Return: void
+
 ### GetUserName
-- This string function asks the user what their full name is and stores it for the future in the program
+- Asks and gets username, welcomes users, and returns the user's name 
 - No parameters
-### GenerateRandomQuestion
-- This vector function generates random numbers and math symbols so that the user can have random questions
-- Parameters: mathLevel
+- Return: the user's name
+
+### YesNoQuestion
+- Loops until user enters y, yes, n, no 
+- Params: question 
+- Return: The user's input
+
+### AskToPlayCustom
+- Runs all through the custom mode questions 
+- Params: userName 
+- Return: mathLevel, minNumber, mathSymbol, maxNumber, totalCorrect, totalIncorrect
+
+### LoadPreviousSave
+- Checks if the user has a previous save and asks if they want to load it 
+- Params: userName, allQuestions, totalCorrect, totalIncorrect 
+- Return: mathLevel, minNumber, mathSymbol, maxNumber, totalCorrect, totalIncorrect
+
+### GenerateRandomCustomQuestion
+- Generates each random question for custom mode 
+- Params: mathSymbol, maxNumber, minNumber 
+- Return: mathLevel, leftNum, mathSymbol, rightNum, correctAnswer
+
 ### GetNumericValue
-- This integer function makes sure that the user inputs a Number value and not a letter
+- Keep looping until the user enters a numeric value 
 - No parameters
+- Return: the user's input
+
+### GiveThreeCustomAttempts
+- Gives the user 3 attempts to answer the custom question correctly 
+- Params: userName to address the user, and current question data as a vector 
+- Return: true if they answered correctly otherwise false
+
+### GenerateRandomQuestion
+- Generates each random question 
+- Params: mathLevel 
+- Return: mathLevel, leftNum, mathSymbol, rightNum, correctAnswer
+
 ### GiveThreeAttempts
-- This boolean function gives the user three attempts per question
-- Parameters: userNamer, currentQuestion
-### AskToPlayAgain
-- This string function ask the player if they want to play again, if not it ends the program
-- Parameters: userNamer
+- Gives the user 3 attempts to answer the question correctly 
+- Params: userName to address the user, and current question data as a vector 
+- Return: true if they answered correctly otherwise false
+
 ### DisplaySummaryReport
-- This void function shows the summary report at the end of the program
-- Parameters: currentQuestion
+- Displays the summary report and grand totals 
+- Params: vector with all questions the user answered 
+- Return: void
+
+### SaveCurrentGame
+- Asks the user if they want to save the game 
+- Params: vector with all questions, username 
+- Return: void
 
 ## Console Output Examples
 ### Starting Title and Greeting
 ![Screenshot of intro](assets/StartingTitleAndGreeting.png)
 
+### Ask to load save
+![Screenshot of ask to load save](assets/AskToLoadSave.png)
+
 ### Ask to Play Custom Mode
-![Screenshot of ask to play custom mode](assets/askToPlayCustomMode.png)
+![Screenshot of ask to play custom mode](assets/AskToPlayCustomMode.png)
 
 ### Leveling Up
 ![Screenshot of leveling up](assets/LevelingUp.png)
@@ -96,4 +149,7 @@ This is a Silly Simple Math Tutor for young children.
 ### End Summary
 ![Screenshot of end summary](assets/EndSummaryReport.png)
 
-[Back to Top](#math-tutor-v4)
+### Ask to save game
+![Screenshot of ask to save game](assets/AskToSaveGame.png)
+
+[Back to Top](#math-tutor-v6)

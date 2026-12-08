@@ -61,7 +61,7 @@ void DisplayProgramIntro() {
 } // End of DisplayProgramIntro
 
 /***************************************************************************
- *Asks and gets user name, welcomes users, and returns the user's name
+ *Asks and gets username, welcomes users, and returns the user's name
  *Params: n/a
  *Return: the user's name
 **************************************************************************/
@@ -373,7 +373,7 @@ int GetNumericValue() {
 }// end of GetNumericValue
 
 /***************************************************************************
-*give the user 3 attempts to answer the custom question correctly
+*Gives the user 3 attempts to answer the custom question correctly
 *Params: userName to address the user, and current question data as a vector
 *Return: true if they answered correctly otherwise false
 ***************************************************************************/
@@ -418,7 +418,7 @@ void GiveThreeCustomAttempts(string userName, vector<int> &currentQuestion) {
 } // end of GiveThreeCustomAttempts
 
 /***************************************************************************
-*generates each random question
+*Generates each random question
 *Params: mathLevel
 *Return: mathLevel, leftNum, mathSymbol, rightNum, correctAnswer
 ***************************************************************************/
@@ -483,7 +483,7 @@ vector<int> GenerateRandomQuestion(int mathLevel) {
 } //end of GenerateRandomQuestion;
 
 /***************************************************************************
-*give the user 3 attempts to answer the question correctly
+*Gives the user 3 attempts to answer the question correctly
 *Params: userName to address the user, and current question data as a vector
 *Return: true if they answered correctly otherwise false
 ***************************************************************************/
@@ -601,7 +601,7 @@ void DisplaySummaryReport(const vector<vector<int>> &allQuestions) {
 }// end of DisplaySummaryReport
 
 /***************************************************************************
-*Saves the game
+*Asks the user if they want to save the game
 *Params: vector with all questions, username
 *Return: void
 ***************************************************************************/

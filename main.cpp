@@ -8,6 +8,8 @@
 - Display the program header
 - Tells a few jokes
 - Gets the user's full name and welcomes to the user to the game
+- Checks for a previous save and asks the user if they want to load the game
+- Asks the user if they want to play custom mode
 - Displays random math questions
 - Checks the user's answer
 - Gives the user 3 attempts if they are incorrect
@@ -18,6 +20,7 @@
 - Stores the questions, level, user input, and attempts used
 - Displays summary report at the end of program
 - Displays stats of questions
+- Asks user if they want to save the game
 ********************************************************************************************************************************************/
 
 #include <iostream> //allows for cin cout

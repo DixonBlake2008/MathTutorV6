@@ -25,6 +25,7 @@ int GetNumericValue();
 void GiveThreeCustomAttempts(string userName, vector<int> &currentQuestion);
 vector<int> GenerateRandomQuestion(int mathLevel);
 bool GiveThreeAttempts (string userName, vector<int> &currentQuestion);
+void CheckForLevelChange (int mathLevel, int totalCorrect, int totalIncorrect);
 void DisplaySummaryReport(const vector<vector<int>> &allQuestion);
 void SaveCurrentGame(string userName, const vector<vector<int>>& allQuestions, int minNumber, int maxNumber, string customMode,  int totalCorrectness, int totalIncorrectness);
 

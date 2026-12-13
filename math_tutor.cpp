@@ -530,6 +530,50 @@ bool GiveThreeAttempts(string userName, vector<int> &currentQuestion) {
 } // end of GiveThreeAttempts
 
 /***************************************************************************
+*Displays a message if the user leveled up or down
+*Params: mathLevel, totalCorrect, and totalIncorrect
+*Return: void
+***************************************************************************/
+void CheckForLevelChange (int mathLevel, int totalCorrect, int totalIncorrect) {
+
+    if (totalCorrect >= 3) { // Adds 10 to current range of numbers and levels up the user.
+
+        mathLevel++;
+        //reset correct and incorrect so logic works all the time
+        totalCorrect = 0;
+        totalIncorrect = 0;
+
+        cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+        cout << endl;
+        cout << "\tCongrats you leveled up to level " << mathLevel << "!" << endl;
+        cout << "\tYour number range has increased to 1 - " << mathLevel << "0"<< endl;
+        cout << endl;
+        cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+        cout << endl;
+
+    } // End of if
+    else if (totalIncorrect >= 3 && mathLevel > 1) {  // Subtracts 10 from the users current range and levels down the user.
+
+        mathLevel--;
+        //reset correct and incorrect so logic works all the time
+        totalCorrect = 0;
+        totalIncorrect = 0;
+
+        cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+        cout << endl;
+        cout << "\tBummer you leveled down to " << mathLevel  << endl;
+        cout << "\tYour number range has increased to 1 - " << mathLevel << "0"<< endl;
+        cout << endl;
+        cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
+        cout << endl;
+
+    } // End of else if
+
+    return;
+
+} // Enf of CheckForLevelChange
+
+/***************************************************************************
 *Displays the summary report and grand totals
 *Params: vector with all questions the user answered
 *Return: void

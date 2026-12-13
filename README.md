@@ -8,13 +8,14 @@
     - [DisplayProgramIntro](#displayprogramintro)
     - [GetUserName](#getusername)
     - [YesNoQuestion](#yesnoquestion)
+    - [GetNumericValue](#getnumericvalue)
     - [AskToPlayCustom](#ask-to-play-custom-mode)
     - [LoadPreviousSave](#loadprevioussave)
     - [GenerateRandomCustomQuestion](#generaterandomcustomquestion)
-    - [GetNumericValue](#getnumericvalue)
     - [GiveThreeCustomAttempts](#givethreecustomattempts)
     - [GenerateRandomQuestion](#generaterandomquestion)
     - [GiveThreeAttempts](#givethreeattempts)
+    - [CheckForLevelChange]
     - [DisplaySummaryReport](#displaysummaryreport)
     - [SaveCurrentGame](#savecurrentgame)
 - [Console Output Examples](#console-output-examples)
@@ -79,6 +80,11 @@
 - Params: question 
 - Return: The user's input
 
+### GetNumericValue
+- Keep looping until the user enters a numeric value
+- No parameters
+- Return: the user's input
+
 ### AskToPlayCustom
 - Runs all through the custom mode questions 
 - Params: userName 
@@ -94,11 +100,6 @@
 - Params: mathSymbol, maxNumber, minNumber 
 - Return: mathLevel, leftNum, mathSymbol, rightNum, correctAnswer
 
-### GetNumericValue
-- Keep looping until the user enters a numeric value 
-- No parameters
-- Return: the user's input
-
 ### GiveThreeCustomAttempts
 - Gives the user 3 attempts to answer the custom question correctly 
 - Params: userName to address the user, and current question data as a vector 
@@ -113,6 +114,11 @@
 - Gives the user 3 attempts to answer the question correctly 
 - Params: userName to address the user, and current question data as a vector 
 - Return: true if they answered correctly otherwise false
+
+### CheckForLevelChange
+- Checks if the user leveled up or down, displays a message if so
+- Params: mathLevel, totalCorrect, totalIncorrect
+- Return: void
 
 ### DisplaySummaryReport
 - Displays the summary report and grand totals 

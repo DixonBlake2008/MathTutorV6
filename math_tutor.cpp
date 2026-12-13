@@ -110,6 +110,28 @@ string YesNoQuestion(string question) {
 }// End of YesNoQuestion
 
 /***************************************************************************
+*Keep looping until the user enters a numeric value
+*Params: n/a
+*Return: the user's input
+***************************************************************************/
+int GetNumericValue() {
+
+    int userAnswer = 0;
+
+    //Loop until the user enters numeric data
+    while (!(cin >> userAnswer)) {
+        cin.clear(); // clear the cin error flag
+        // need to include the limits library to use numeric_limits
+        cin.ignore (numeric_limits<streamsize>::max(),'\n'); // ignore the max input, up to '\n'
+        cout << "\tInvalid input!" << endl;
+        cout << "\tPlease enter a number: ";
+    } //end of get userAnswer while loop
+
+    return userAnswer;
+
+}// end of GetNumericValue
+
+/***************************************************************************
  *Runs all through the custom mode questions
  *Params: userName
  *Return: mathLevel, minNumber, mathSymbol, maxNumber, totalCorrect,
@@ -122,6 +144,7 @@ vector<int> AskToPlayCustom (string userName) {
 
     int minNumber = 0;
     int maxNumber = 0;
+    int userAnswer = 0;
     char mathSymbol = '?';
     int mathLevel = 1;
     int totalCorrect = 0;
@@ -137,14 +160,7 @@ vector<int> AskToPlayCustom (string userName) {
         cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
         cout << endl;
         cout << userName << ", what would you like your minimum number to be? (must be above or below zero): ";
-        //Loop until the user enters numeric data
-        while (!(cin >> minNumber) or minNumber == 0) {
-            cin.clear(); // clear the cin error flag
-            // need to include the limits library to use numeric_limits
-            cin.ignore (numeric_limits<streamsize>::max(),'\n'); // ignore the max input, up to '\n'
-            cout << "\tInvalid input!" << endl;
-            cout << "\tPlease enter a number: ";
-        } //end of get minNumber while loop
+        userAnswer = GetNumericValue();
 
         cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
         cout << endl;
@@ -165,14 +181,7 @@ vector<int> AskToPlayCustom (string userName) {
 
 
         cout << userName << ", what would you like your maximum number to be? (must be higher than minimum number and not 0): ";
-        //Loop until the user enters numeric data
-        while (!(cin >> maxNumber) or maxNumber <= minNumber or maxNumber == 0) {
-            cin.clear(); // clear the cin error flag
-            // need to include the limits library to use numeric_limits
-            cin.ignore (numeric_limits<streamsize>::max(),'\n'); // ignore the max input, up to '\n'
-            cout << "\tInvalid input!" << endl;
-            cout << "\tPlease enter a number: ";
-        } //end of get maxNumber while loop
+        userAnswer = GetNumericValue();
 
         cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
         cout << endl;
@@ -351,28 +360,6 @@ vector<int> GenerateRandomCustomQuestion(char mathSymbol, int maxNumber, int min
 } //end of GenerateRandomCustomQuestion;
 
 /***************************************************************************
-*Keep looping until the user enters a numeric value
-*Params: n/a
-*Return: the user's input
-***************************************************************************/
-int GetNumericValue() {
-
-    int userAnswer = 0;
-
-    //Loop until the user enters numeric data
-    while (!(cin >> userAnswer)) {
-        cin.clear(); // clear the cin error flag
-        // need to include the limits library to use numeric_limits
-        cin.ignore (numeric_limits<streamsize>::max(),'\n'); // ignore the max input, up to '\n'
-        cout << "\tInvalid input!" << endl;
-        cout << "\tPlease enter a number: ";
-    } //end of get userAnswer while loop
-
-    return userAnswer;
-
-}// end of GetNumericValue
-
-/***************************************************************************
 *Gives the user 3 attempts to answer the custom question correctly
 *Params: userName to address the user, and current question data as a vector
 *Return: true if they answered correctly otherwise false
@@ -534,7 +521,7 @@ bool GiveThreeAttempts(string userName, vector<int> &currentQuestion) {
 *Params: mathLevel, totalCorrect, and totalIncorrect
 *Return: void
 ***************************************************************************/
-void CheckForLevelChange (int mathLevel, int totalCorrect, int totalIncorrect) {
+void CheckForLevelChange (int &mathLevel, int &totalCorrect, int &totalIncorrect) {
 
     if (totalCorrect >= 3) { // Adds 10 to current range of numbers and levels up the user.
 
@@ -546,7 +533,7 @@ void CheckForLevelChange (int mathLevel, int totalCorrect, int totalIncorrect) {
         cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
         cout << endl;
         cout << "\tCongrats you leveled up to level " << mathLevel << "!" << endl;
-        cout << "\tYour number range has increased to 1 - " << mathLevel << "0"<< endl;
+        cout << "\tYour number range has increased to 1 - " << (mathLevel * LEVEL_RANGE_CHANGE) << endl;
         cout << endl;
         cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
         cout << endl;
@@ -562,7 +549,7 @@ void CheckForLevelChange (int mathLevel, int totalCorrect, int totalIncorrect) {
         cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
         cout << endl;
         cout << "\tBummer you leveled down to " << mathLevel  << endl;
-        cout << "\tYour number range has increased to 1 - " << mathLevel << "0"<< endl;
+        cout << "\tYour number range has increased to 1 - " << (mathLevel * LEVEL_RANGE_CHANGE) << endl;
         cout << endl;
         cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
         cout << endl;

@@ -18,14 +18,14 @@ using namespace std;
 void DisplayProgramIntro();
 string GetUserName();
 string YesNoQuestion(string question);
+int GetNumericValue();
 vector<int> AskToPlayCustom (string userName);
 vector<int> LoadPreviousSave(string userName, vector<vector<int>> &allQuestions,   int totalCorrectness, int totalIncorrectness);
 vector<int> GenerateRandomCustomQuestion(char mathSymbol, int maxNumber, int minNumber);
-int GetNumericValue();
 void GiveThreeCustomAttempts(string userName, vector<int> &currentQuestion);
 vector<int> GenerateRandomQuestion(int mathLevel);
 bool GiveThreeAttempts (string userName, vector<int> &currentQuestion);
-void CheckForLevelChange (int mathLevel, int totalCorrect, int totalIncorrect);
+void CheckForLevelChange (int &mathLevel, int &totalCorrect, int &totalIncorrect);
 void DisplaySummaryReport(const vector<vector<int>> &allQuestion);
 void SaveCurrentGame(string userName, const vector<vector<int>>& allQuestions, int minNumber, int maxNumber, string customMode,  int totalCorrectness, int totalIncorrectness);
 

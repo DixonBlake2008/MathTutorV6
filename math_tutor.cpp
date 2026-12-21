@@ -12,7 +12,7 @@
 #include <cstdlib> //allows to use rand and srand
 #include <string> // for the get line
 #include <cctype> //for tolower function
-#include <fstream>
+#include <fstream> //for saving to file
 #include <limits> //for user entering non numeric values
 #include <vector> //allows vectors to work
 #include <windows.h> // for math symbols
@@ -153,8 +153,9 @@ vector<int> AskToPlayCustom (string userName) {
     question = userName + ", would you like to play custom mode?";
     customMode = YesNoQuestion(question);
 
-    if (customMode == "y"|| customMode == "yes") {
-
+    if (customMode == "n"|| customMode == "no") {
+        return {1};
+    }
         mathLevel = 0;
 
         cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
@@ -186,7 +187,6 @@ vector<int> AskToPlayCustom (string userName) {
         cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
         cout << endl;
 
-    } // end of if (customMode == "y"|| customMode == "yes")
 
     return{mathLevel, minNumber, mathSymbol, maxNumber, totalCorrect, totalIncorrect};
 
@@ -259,7 +259,9 @@ vector<int> LoadPreviousSave(string userName, vector<vector<int>> &allQuestions,
     cout << endl;
     cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
 
-    while (inFS >> mathLevel >> leftNum >> mathSymbol >> rightNum >> correctAnswer >> numAttempts >> minNumber >> maxNumber >> totalCorrect >> totalIncorrect) {
+    inFS >> minNumber >> maxNumber >> totalCorrect >> totalIncorrect;
+
+    while (inFS >> mathLevel >> leftNum >> mathSymbol >> rightNum >> correctAnswer >> numAttempts) {
         allQuestions.push_back({mathLevel, leftNum, mathSymbol, rightNum, correctAnswer, numAttempts});
         questionsLoaded++;
     }  // end of while loop
@@ -269,11 +271,11 @@ vector<int> LoadPreviousSave(string userName, vector<vector<int>> &allQuestions,
         inFS.close(); // making sure the file closes
         cout << endl;
 
-        if (questionsLoaded == 1) {
-            cout << questionsLoaded << " question was loaded" << endl;
-        } else {
-            cout << questionsLoaded << " questions were loaded" << endl;
+        cout << questionsLoaded << " question";
+        if (questionsLoaded > 1) {
+            cout << questionsLoaded << "s";
         } // end of if else statement
+        cout << " loaded" << endl;
 
         cout << endl;
         cout << "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-" << endl;
@@ -636,7 +638,7 @@ void DisplaySummaryReport(const vector<vector<int>> &allQuestions) {
 *Params: vector with all questions, username
 *Return: void
 ***************************************************************************/
-void SaveCurrentGame(string userName, const vector<vector<int>>& allQuestions, int minNumber, int maxNumber, string customMode, int totalCorrectness, int totalIncorrectness) {
+void SaveCurrentGame(string userName, const vector<vector<int>>& allQuestions, int minNumber, int maxNumber, int totalCorrectness, int totalIncorrectness) {
 
     ofstream outFS; // Output file stream
 
@@ -667,44 +669,26 @@ void SaveCurrentGame(string userName, const vector<vector<int>>& allQuestions, i
         throw runtime_error("Could not open file " + MATH_TUTOR_DATA + " for writing");
     } // end of if
 
-    if (customMode == "y" || customMode == "yes") {
-        for (int i = 0; i < allQuestions.size(); i++) {
-            outFS << allQuestions.at(i).at(0) << " " <<
-                     allQuestions.at(i).at(1) << " " <<
-                     allQuestions.at(i).at(2) << " " <<
-                     allQuestions.at(i).at(3) << " " <<
-                     allQuestions.at(i).at(4) << " " <<
-                     allQuestions.at(i).at(5) << " " <<
-                     minNumber << " " << maxNumber << " " <<
-                     0 << " " << 0 << endl; // adds additional numbers to replace incorrect and correct
-        } // end of for loop
+    outFS << minNumber << " " << maxNumber << " " << totalCorrectness << " " << totalIncorrectness << endl;
 
-
-    } // end of if statement
-    else{
-        for (int i = 0; i < allQuestions.size(); i++) {
-            outFS << allQuestions.at(i).at(0) << " " <<
-                     allQuestions.at(i).at(1) << " " <<
-                     allQuestions.at(i).at(2) << " " <<
-                     allQuestions.at(i).at(3) << " " <<
-                     allQuestions.at(i).at(4) << " " <<
-                     allQuestions.at(i).at(5) << " " <<
-                     0 << " " << 0 << " " << totalCorrectness << // adds additional numbers to replace min and max num
-                     " " << totalIncorrectness << endl;
+    for (int i = 0; i < allQuestions.size(); i++) {
+        outFS << allQuestions.at(i).at(0) << " " <<
+                 allQuestions.at(i).at(1) << " " <<
+                 allQuestions.at(i).at(2) << " " <<
+                 allQuestions.at(i).at(3) << " " <<
+                 allQuestions.at(i).at(4) << " " <<
+                 allQuestions.at(i).at(5) << " " << endl;
         } // end of for loop
-    } // end of else statement
 
     outFS.close();
 
-    if (allQuestions.size() == 1) {
-        cout << endl;
-        cout << allQuestions.size() << " question was saved" << endl;
-        cout << endl;
-    } else {
-        cout << endl;
-        cout << allQuestions.size() << " questions were saved" << endl;
-        cout << endl;
-    } // end of if else
+    cout << endl;
+    cout << allQuestions.size() << " question";
+    if (allQuestions.size() > 1) {
+        cout << allQuestions.size() << "s";
+    }
+    cout << " saved" << endl;
+    cout << endl;
 
     return;
 
